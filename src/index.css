@@ -1,0 +1,36 @@
+body {
+  font-family: Arial, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 30px;
+  padding: 20px;
+}
+
+/* Plant grid */
+.plants {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Plant cards */
+.plant-card {
+  border: 1px solid #ccc;
+  padding: 20px;
+  text-align: center;
+}
+
+.plant-card .image {
+  font-size: 60px;
+}
+
+/* Cart */
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
