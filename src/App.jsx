@@ -4,13 +4,12 @@ import PLANTS from "./data.js";
 export default function App() {
   const [cart, setCart] = useState([]);
 
-  // Add a plant to the cart
   function addToCart(plant) {
-    const existing = cart.find(item => item.id === plant.id);
+    const existing = cart.find((item) => item.id === plant.id);
 
     if (existing) {
       setCart(
-        cart.map(item =>
+        cart.map((item) =>
           item.id === plant.id
             ? { ...item, quantity: item.quantity + 1 }
             : item
@@ -21,10 +20,9 @@ export default function App() {
     }
   }
 
-  // Increment quantity in cart
   function increment(id) {
     setCart(
-      cart.map(item =>
+      cart.map((item) =>
         item.id === id
           ? { ...item, quantity: item.quantity + 1 }
           : item
@@ -32,57 +30,59 @@ export default function App() {
     );
   }
 
-  // Decrement quantity in cart
   function decrement(id) {
     setCart(
       cart
-        .map(item =>
+        .map((item) =>
           item.id === id
             ? { ...item, quantity: item.quantity - 1 }
             : item
         )
-        .filter(item => item.quantity > 0)
+        .filter((item) => item.quantity > 0)
     );
   }
 
   return (
-    <main>
-      <h1>Plant Shop</h1>
-
-      {/* Plant List */}
-      <div>
+    <div className="app">
+      <section className="plants-section">
+        <h1>Proper Plants</h1>
         <h2>Plants</h2>
-        {PLANTS.map(plant => (
-          <div key={plant.id} style={{ marginBottom: "10px" }}>
-            <span style={{ fontSize: "24px", marginRight: "10px" }}>
-              {plant.image}
-            </span>
-            <span style={{ marginRight: "10px" }}>{plant.name}</span>
-            <button onClick={() => addToCart(plant)}>Add to Cart</button>
-          </div>
-        ))}
-      </div>
 
-      {/* Cart */}
-      <div style={{ marginTop: "30px" }}>
-        <h2>Cart</h2>
-        {cart.length === 0 ? (
-          <p>Your cart is empty.</p>
-        ) : (
-          cart.map(item => (
-            <div key={item.id} style={{ marginBottom: "10px" }}>
-              <span style={{ fontSize: "24px", marginRight: "10px" }}>
-                {item.image}
-              </span>
-              <span style={{ marginRight: "10px" }}>
-                {item.name} x {item.quantity}
-              </span>
-              <button onClick={() => increment(item.id)}>+</button>
-              <button onClick={() => decrement(item.id)}>-</button>
-            </div>
-          ))
-        )}
-      </div>
-    </main>
+        <div className="content">
+          <div className="plants-grid">
+            {PLANTS.map((plant) => (
+              <div key={plant.id} className="plant-card">
+                <div className="plant-image">{plant.image}</div>
+                <h3>{plant.name}</h3>
+                <button onClick={() => addToCart(plant)}>Add to cart</button>
+              </div>
+            ))}
+          </div>
+
+          <div className="cart-section">
+            <h2>Cart</h2>
+
+            {cart.length === 0 ? (
+              <p>Your cart is empty.</p>
+            ) : (
+              cart.map((item) => (
+                <div key={item.id} className="cart-item">
+                  <div className="cart-name">
+                    <span>{item.image}</span>
+                    <span>{item.name}</span>
+                  </div>
+
+                  <div className="cart-controls">
+                    <button onClick={() => decrement(item.id)}>-</button>
+                    <span>{item.quantity}</span>
+                    <button onClick={() => increment(item.id)}>+</button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
